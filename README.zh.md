@@ -33,7 +33,9 @@ waittool                               ▓    ▓
   headless profile 会刻意保持静音。
 - 运行 DSH Web Host 的那台电脑需要有音频输出设备。
 - 运行时依赖 `node-web-audio-api` `^2.2.0`（已用 `2.3.0` 测试），自带
-  macOS、Linux、Windows 的预编译原生模块，正常安装不需要编译器。
+  macOS、Linux、Windows 的预编译原生模块，正常安装不需要编译器。Linux 上
+  `2.3.0` 需要 PipeWire 运行时库（Debian/Ubuntu 为 `libpipewire-0.3`），
+  大多数使用 PipeWire 的桌面系统已经自带。
 
 ## 安装
 

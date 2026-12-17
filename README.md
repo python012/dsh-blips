@@ -41,7 +41,9 @@ waittool                               ▓    ▓
 - Audio output on the machine running the DSH Web host.
 - Runtime dependency `node-web-audio-api` `^2.2.0` (tested with `2.3.0`) ships
   prebuilt native binaries for macOS, Linux and Windows; no compiler is needed
-  for the usual install.
+  for the usual install. On Linux, `2.3.0` needs the PipeWire runtime library
+  (`libpipewire-0.3` on Debian/Ubuntu); most desktop PipeWire systems already
+  have it.
 
 ## Install
 

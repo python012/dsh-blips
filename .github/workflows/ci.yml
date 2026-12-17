@@ -14,13 +14,18 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: ["22.19", "24"]
+        node: ["22.19", "24", "26"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
           cache: npm
+      # node-web-audio-api >= 2.3.0 needs PipeWire's runtime library on Linux,
+      # even for OfflineAudioContext, or loading the native binding crashes.
+      - name: Install Linux audio library
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install --assume-yes --no-install-recommends libpipewire-0.3
       - run: npm ci
       # No audio device exists on a CI runner: every test drives an
       # OfflineAudioContext or a stub, never a real output stream.
