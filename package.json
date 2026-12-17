@@ -1,0 +1,64 @@
+{
+  "name": "dsh-blips",
+  "version": "0.1.0",
+  "description": "Hear your DeepSeek Harness agent think: a blip per streamed token, with a distinct timbre per channel. A port of pi-blips.",
+  "license": "MIT",
+  "author": "Reed Xia",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "lib",
+    "assets",
+    "cordis.patch.yml",
+    "locale",
+    "README.md",
+    "README.zh.md",
+    "LICENSE",
+    "ATTRIBUTION.md"
+  ],
+  "keywords": [
+    "deepseek",
+    "harness",
+    "dsh",
+    "dsh-plugin",
+    "sonification",
+    "audio",
+    "web-audio",
+    "accessibility",
+    "pi-blips"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/python012/dsh-blips.git"
+  },
+  "homepage": "https://github.com/python012/dsh-blips#readme",
+  "bugs": {
+    "url": "https://github.com/python012/dsh-blips/issues"
+  },
+  "engines": {
+    "node": ">=22.19.0",
+    "dsh": ">=0.2.0 <0.4.0"
+  },
+  "scripts": {
+    "test": "node --test \"test/**/*.test.mjs\""
+  },
+  "dependencies": {
+    "node-web-audio-api": "^2.2.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/schemastery": "^3.18.1 || ^3.20.0-alpha.1"
+  },
+  "devDependencies": {
+    "@deepseek-ai/schemastery": "^3.19.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

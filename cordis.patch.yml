@@ -1,0 +1,8 @@
+# dsh-blips — dsh bundle patch.
+#
+# One row: this package's Host plugin. It activates only when the Web host
+# (`webServer`) is present; headless profiles stay silent.
+
+- insert:
+    - id: dsh-blips
+      name: 'dsh-blips'
