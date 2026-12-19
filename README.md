@@ -112,6 +112,10 @@ Behaviour details:
 - **Audio stays on the host machine.** Sound plays where `dsh web` runs, not in
   a remote browser. The audio engine lives in a worker thread with a watchdog,
   so a wedged audio device can never freeze the agent loop or the Web host.
+- **Self-healing audio.** If the worker fails or the output device changes
+  after sleep/wake, `dsh-blips` logs one warning and recreates the worker on
+  later sound events with a 5 s → 30 s backoff; `/blips test` forces an
+  immediate retry.
 
 ## Commands
 

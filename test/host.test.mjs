@@ -88,6 +88,7 @@ test("start spawns one unref'd worker and initialises it", () => {
 test("blips reach the worker, and a pong keeps it alive", () => {
 	const { host, current } = harness();
 	host.start();
+	current().emit({ type: "ready" });
 	host.note("text");
 	host.wait("model");
 	host.beat();
@@ -158,4 +159,16 @@ test("close terminates the worker and disarms the watchdog", () => {
 	assert.equal(worker.terminated, true);
 	assert.equal(host.alive(), false);
 	assert.equal(armed(), false);
+});
+
+test("commands requested before the worker is ready are flushed on ready", () => {
+	const { host, current } = harness();
+	host.start();
+	host.wait("model");
+	host.test();
+	assert.equal(current().of("wait").length, 0, "nothing is sent to an uninitialised engine");
+	assert.equal(current().of("test").length, 0);
+	current().emit({ type: "ready" });
+	assert.deepEqual(current().of("wait"), [{ type: "wait", kind: "model" }]);
+	assert.deepEqual(current().of("test"), [{ type: "test" }]);
 });

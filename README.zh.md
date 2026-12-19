@@ -93,6 +93,7 @@ dsh plugin --profile web add /absolute/path/to/dsh-blips
 - **任务全部结束才响完成音。** 只有当主 agent 从 `running` 进入 `idle`（所有步骤、工具和排队重试都收尾）时才播放 `turnend`；中间步骤结束或工具调用不会响完成音。
 - **错误和中止。** `agent/error` 以及失败的 `tool/result` 会播放 `error` 音；用户主动中止的 turn 不发声。
 - **声音在 Host 所在机器播放。** 声音在运行 `dsh web` 的电脑上响，不在远程浏览器里响。音频引擎运行在独立的 worker 线程并带 watchdog，即使音频设备卡死，也不会拖住 agent loop 或 Web Host。
+- **音频自动恢复。** 如果 worker 失败，或睡眠/唤醒后输出设备发生变化，`dsh-blips` 会记录一条警告，并在之后的声音事件中按 5 秒 → 30 秒退避自动重建 worker；`/blips test` 会强制立即重试。
 
 ## 命令
 

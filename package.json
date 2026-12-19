@@ -1,6 +1,6 @@
 {
   "name": "dsh-blips",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Hear your DeepSeek Harness agent think: a blip per streamed token, with a distinct timbre per channel. A port of pi-blips.",
   "license": "MIT",
   "author": "Reed Xia",
